@@ -6,7 +6,6 @@
 }
 
 header {
-  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -55,7 +54,7 @@ nav a {
       position: absolute;
       inset: auto 0.8rem -1px;
       height: 3px;
-      background: var(--accent);
+      background: var(--amber);
     }
   }
 }

@@ -1,32 +1,58 @@
-<section id="projects" class="section" aria-labelledby="projects-title">
-  <div class="container">
-    <h2 id="projects-title">Projects</h2>
-    <div class="grid">
-      @for (project of projects; track project.name) {
-        <article appReveal>
+<section id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="container">Projects</h2>
+
+  @for (project of featured; track project.id) {
+    <article
+      class="feature"
+      [id]="project.id"
+      [class.band]="project.visual === 'documents'"
+      [class.deep]="project.visual === 'documents'"
+      [class.warm]="project.visual === 'warehouse'"
+    >
+      <div class="container">
+        <div class="body">
+          <ng-container [ngTemplateOutlet]="details" [ngTemplateOutletContext]="{ project }" />
+        </div>
+        @if (project.visual === 'documents') {
+          <app-scene-documents appReveal [revealAt]="0.45" />
+        } @else {
+          <app-scene-warehouse appReveal [revealAt]="0.45" />
+        }
+      </div>
+    </article>
+  }
+
+  <div class="others">
+    <div class="container">
+      @for (project of others; track project.id) {
+        <article class="card" [id]="project.id" appReveal>
           <app-project-visual [kind]="project.visual" />
           <div class="body">
-            <h3>{{ project.name }}</h3>
-            <p class="role">
-              {{ project.role }}
-              @if (project.context) {
-                <span>at {{ project.context }}</span>
-              }
-            </p>
-            <p>{{ project.summary }}</p>
-            <ul class="points">
-              @for (highlight of project.highlights; track $index) {
-                <li>{{ highlight }}</li>
-              }
-            </ul>
-            <ul class="stack" aria-label="Stack">
-              @for (item of project.stack; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
+            <ng-container [ngTemplateOutlet]="details" [ngTemplateOutletContext]="{ project }" />
           </div>
         </article>
       }
     </div>
   </div>
 </section>
+
+<ng-template #details let-project="project">
+  <h3>{{ project.name }}</h3>
+  <p class="role">
+    {{ project.role }}
+    @if (project.context) {
+      <span>at {{ project.context }}</span>
+    }
+  </p>
+  <p>{{ project.summary }}</p>
+  <ul class="points">
+    @for (highlight of project.highlights; track $index) {
+      <li>{{ highlight }}</li>
+    }
+  </ul>
+  <ul class="stack" aria-label="Stack">
+    @for (item of project.stack; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</ng-template>

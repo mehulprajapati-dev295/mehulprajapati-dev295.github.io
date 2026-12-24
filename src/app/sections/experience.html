@@ -1,14 +1,36 @@
-<section id="experience" class="section split container" aria-labelledby="experience-title">
+<section id="experience" class="section container" aria-labelledby="experience-title">
   <h2 id="experience-title">Experience</h2>
+
+  <!-- The same dates and lengths are in the list below. -->
+  <div class="scale" aria-hidden="true" appReveal>
+    <div class="bar">
+      @for (job of scale.jobs; track job.company; let i = $index) {
+        <span
+          [class]="'span tone-' + i"
+          [style.left.%]="job.left"
+          [style.width.%]="job.width"
+        ></span>
+      }
+    </div>
+    @for (tick of scale.years; track tick.year) {
+      <span class="year" [style.left.%]="tick.left">{{ tick.year }}</span>
+    }
+  </div>
+
   <ol>
-    @for (job of jobs; track job.company) {
+    @for (job of scale.jobs; track job.company; let i = $index) {
       <li appReveal>
-        <p class="period">{{ job.period }}</p>
-        <h3>{{ job.title }}</h3>
-        <p class="company">{{ job.company }}, {{ job.place }}</p>
-        @if (job.note) {
-          <p class="note">{{ job.note }}</p>
-        }
+        <div>
+          <p class="duration"><span [class]="'key tone-' + i"></span>{{ job.duration }}</p>
+          <p class="period">{{ job.period }}</p>
+        </div>
+        <div>
+          <h3>{{ job.title }}</h3>
+          <p>{{ job.company }}, {{ job.place }}</p>
+          @if (job.note) {
+            <p class="note">{{ job.note }}</p>
+          }
+        </div>
         <ul class="points">
           @for (point of job.points; track $index) {
             <li>{{ point }}</li>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 560 380" aria-hidden="true" focusable="false">
+  @for (x of trays; track x) {
+    <path class="tray" [attr.d]="'M' + (x - 10) + ' 336v18h152v-18'" />
+  }
+  @for (page of pages; track $index) {
+    <g
+      [attr.class]="'page ' + page.tone"
+      [style.--dx.px]="page.dx"
+      [style.--dy.px]="page.dy"
+      [style.--tilt.deg]="page.tilt"
+      [style.--order]="page.order"
+    >
+      <rect class="paper" [attr.x]="page.x" [attr.y]="page.y" width="114" height="146" rx="4" />
+      <rect class="mark" [attr.x]="page.x + 12" [attr.y]="page.y + 13" width="42" height="9" />
+      <rect class="line" [attr.x]="page.x + 12" [attr.y]="page.y + 31" width="90" height="5" />
+      @switch (page.tone) {
+        @case ('teal') {
+          @for (row of [52, 66, 80, 94, 108, 122]; track row) {
+            <rect
+              class="line"
+              [attr.x]="page.x + 12"
+              [attr.y]="page.y + row"
+              width="52"
+              height="5"
+            />
+            <rect
+              class="mark"
+              [attr.x]="page.x + 82"
+              [attr.y]="page.y + row"
+              width="20"
+              height="5"
+            />
+          }
+        }
+        @case ('amber') {
+          @for (row of [54, 82, 110]; track row) {
+            <rect
+              class="line"
+              [attr.x]="page.x + 12"
+              [attr.y]="page.y + row"
+              width="42"
+              height="20"
+            />
+            <rect
+              class="mark"
+              [attr.x]="page.x + 60"
+              [attr.y]="page.y + row"
+              width="42"
+              height="20"
+            />
+          }
+        }
+        @default {
+          @for (row of [52, 66, 80]; track row) {
+            <rect
+              class="line"
+              [attr.x]="page.x + 12"
+              [attr.y]="page.y + row"
+              width="90"
+              height="5"
+            />
+          }
+          <circle class="mark" [attr.cx]="page.x + 84" [attr.cy]="page.y + 114" r="16" />
+        }
+      }
+    </g>
+  }
+</svg>

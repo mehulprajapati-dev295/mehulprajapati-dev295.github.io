@@ -1,33 +1,70 @@
-<svg viewBox="-160 -268 470 454" aria-hidden="true" focusable="false">
-  @for (layer of layers; track layer.label) {
-    @for (line of layer.risers; track $index) {
-      <line
-        class="riser"
-        [attr.x1]="line.x"
-        [attr.x2]="line.x"
-        [attr.y1]="line.y1"
-        [attr.y2]="line.y2"
-      />
-    }
-    <polygon class="plate-left" [attr.points]="layer.plate.left" />
-    <polygon class="plate-right" [attr.points]="layer.plate.right" />
-    <polygon class="plate-top" [attr.points]="layer.plate.top" />
+<div class="stack">
+  <svg [attr.viewBox]="viewBox" aria-hidden="true" focusable="false">
+    @for (layer of layers; track layer.label) {
+      <g class="opening" [style.--drop.px]="layer.drop">
+        <g
+          class="layer"
+          [class.selected]="selected() === layer.label"
+          (pointerenter)="hover($event, layer.label)"
+          (click)="selected.set(layer.label)"
+        >
+          @for (line of layer.risers; track $index) {
+            <line
+              class="riser"
+              [attr.x1]="line.x"
+              [attr.x2]="line.x"
+              [attr.y1]="line.y1"
+              [attr.y2]="line.y2"
+            />
+          }
+          <polygon class="plate-left" [attr.points]="layer.plate.left" />
+          <polygon class="plate-right" [attr.points]="layer.plate.right" />
+          <polygon class="plate-top" [attr.points]="layer.plate.top" />
 
-    @for (points of layer.routes; track $index) {
-      <polyline class="route" [attr.points]="points" />
-    }
-    @for (item of layer.tiles; track $index) {
-      <polygon [attr.class]="item.kind" [attr.points]="item.points" />
-    }
-    @for (item of layer.boxes; track $index) {
-      <g [class.accent]="item.accent">
-        <polygon class="box-left" [attr.points]="item.left" />
-        <polygon class="box-right" [attr.points]="item.right" />
-        <polygon class="box-top" [attr.points]="item.top" />
+          @for (points of layer.routes; track $index) {
+            <polyline class="route" [attr.points]="points" />
+          }
+          @for (item of layer.tiles; track $index) {
+            <polygon [attr.class]="item.kind" [attr.points]="item.points" />
+          }
+          @for (item of layer.boxes; track $index) {
+            <g [class.accent]="item.accent">
+              <polygon class="box-left" [attr.points]="item.left" />
+              <polygon class="box-right" [attr.points]="item.right" />
+              <polygon class="box-top" [attr.points]="item.top" />
+            </g>
+          }
+        </g>
       </g>
     }
+  </svg>
 
-    <line class="leader" x1="162" x2="184" [attr.y1]="layer.labelY" [attr.y2]="layer.labelY" />
-    <text x="192" [attr.y]="layer.labelY + 5">{{ layer.label }}</text>
+  <div class="labels" role="group" aria-label="Where I have used each layer">
+    @for (layer of labels; track layer.label) {
+      <button
+        type="button"
+        [style.top.%]="layer.labelTop"
+        [attr.aria-pressed]="selected() === layer.label"
+        (pointerenter)="hover($event, layer.label)"
+        (click)="selected.set(layer.label)"
+      >
+        {{ layer.label }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="detail" aria-live="polite">
+  @if (selectedLayer(); as layer) {
+    <p>{{ layer.label }}, used in</p>
+    <ul>
+      @for (project of layer.projects; track project.id) {
+        <li>
+          <a [href]="'#' + project.id">{{ project.name }}</a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Pick a layer to see where I’ve used it.</p>
   }
-</svg>
+</div>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SKILLS } from '../data/portfolio';
+import { CORE_SKILLS, SKILLS } from '../data/portfolio';
 import { Reveal } from '../shared/reveal';
 
 @Component({
@@ -7,43 +7,9 @@ import { Reveal } from '../shared/reveal';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './skills.html',
-  styles: `
-    .group {
-      display: grid;
-      grid-template-columns: 11rem minmax(0, 1fr);
-      gap: 0.5rem 1.5rem;
-      padding-block: 1.125rem;
-      border-top: 1px solid var(--line);
-    }
-    .group:first-child {
-      padding-top: 0;
-      border-top: 0;
-    }
-    h3 {
-      margin: 0;
-      color: var(--accent);
-      font-size: 1rem;
-      letter-spacing: 0;
-      line-height: inherit;
-    }
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    li {
-      font-weight: 500;
-    }
-    @media (max-width: 40rem) {
-      .group {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-  `,
+  styleUrl: './skills.scss',
 })
 export class Skills {
+  protected readonly core = CORE_SKILLS;
   protected readonly skills = SKILLS;
 }

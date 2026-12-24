@@ -1,8 +1,16 @@
-<section id="skills" class="section split container" aria-labelledby="skills-title">
+<section id="skills" class="section container" aria-labelledby="skills-title">
   <h2 id="skills-title">Skills</h2>
+  <div appReveal>
+    <p class="lead">What I work with most</p>
+    <ul class="core">
+      @for (item of core; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </div>
   <div class="groups" appReveal>
     @for (skill of skills; track skill.group) {
-      <div class="group">
+      <div>
         <h3>{{ skill.group }}</h3>
         <ul>
           @for (item of skill.items; track item) {

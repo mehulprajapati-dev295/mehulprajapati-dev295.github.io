@@ -1,4 +1,12 @@
-import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import {
+  ApplicationRef,
+  DOCUMENT,
+  Injectable,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
@@ -8,6 +16,7 @@ const STORAGE_KEY = 'theme';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly app = inject(ApplicationRef);
   private readonly darkQuery = this.document.defaultView?.matchMedia?.(
     '(prefers-color-scheme: dark)',
   );
@@ -28,12 +37,28 @@ export class ThemeService {
 
   toggle(): void {
     const next: Theme = this.theme() === 'dark' ? 'light' : 'dark';
-    this.choice.set(next);
+    this.crossfade(() => this.choice.set(next));
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Storage can be blocked; the choice still applies for this visit.
     }
+  }
+
+  /** Fades between themes where the browser supports it and motion is welcome. */
+  private crossfade(change: () => void): void {
+    const reducedMotion = this.document.defaultView?.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    if (!this.document.startViewTransition || reducedMotion) {
+      change();
+      return;
+    }
+    this.document.startViewTransition(() => {
+      change();
+      // The browser snapshots the page when this callback returns, so render now.
+      this.app.tick();
+    });
   }
 }
 

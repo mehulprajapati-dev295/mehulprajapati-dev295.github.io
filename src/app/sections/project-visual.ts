@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { VisualKind } from '../data/portfolio';
 
-/** Abstract artwork hinting at what each project does. Purely decorative. */
+/** Abstract artwork for the project cards, hinting at what each project does. Purely decorative. */
 @Component({
   selector: 'app-project-visual',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -10,28 +10,6 @@ import { VisualKind } from '../data/portfolio';
 })
 export class ProjectVisual {
   readonly kind = input.required<VisualKind>();
-
-  protected readonly documents = [
-    { y: 26, from: 88, tone: 'strong' },
-    { y: 86, from: 110, tone: 'accent' },
-    { y: 146, from: 140, tone: 'mid' },
-  ];
-
-  protected readonly boxes = [
-    { x: 52, w: 34, h: 30, shelf: 70, tone: 'mid' },
-    { x: 90, w: 46, h: 22, shelf: 70, tone: 'soft-box' },
-    { x: 158, w: 40, h: 34, shelf: 70, tone: 'mid' },
-    { x: 262, w: 30, h: 26, shelf: 70, tone: 'soft-box' },
-    { x: 296, w: 50, h: 36, shelf: 70, tone: 'mid' },
-    { x: 54, w: 52, h: 38, shelf: 130, tone: 'soft-box' },
-    { x: 184, w: 58, h: 46, shelf: 130, tone: 'accent' },
-    { x: 262, w: 40, h: 30, shelf: 130, tone: 'mid' },
-    { x: 52, w: 38, h: 40, shelf: 190, tone: 'mid' },
-    { x: 94, w: 44, h: 28, shelf: 190, tone: 'mid' },
-    { x: 158, w: 32, h: 24, shelf: 190, tone: 'soft-box' },
-    { x: 194, w: 46, h: 42, shelf: 190, tone: 'mid' },
-    { x: 304, w: 44, h: 32, shelf: 190, tone: 'soft-box' },
-  ];
 
   protected readonly pages = Array.from({ length: 7 * 16 }, (_, i) => ({
     x: 40 + (i % 16) * 20.4,
