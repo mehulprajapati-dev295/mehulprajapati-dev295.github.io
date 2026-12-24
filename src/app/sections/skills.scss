@@ -1,0 +1,41 @@
+.lead {
+  margin: 2rem 0 0;
+  color: var(--muted);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.core {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 3.5vw, 3rem);
+  color: var(--accent);
+  font-size: clamp(2rem, 4.8vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 2.25rem 3rem;
+  margin-top: 3.5rem;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125rem 1.125rem;
+  }
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.0625rem;
+}

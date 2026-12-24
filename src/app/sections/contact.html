@@ -1,12 +1,30 @@
-<section id="contact" class="section" aria-labelledby="contact-title">
+<section id="contact" class="section band" aria-labelledby="contact-title">
   <div class="container">
     <h2 id="contact-title">Contact</h2>
     <p>
       Open to full stack roles (Angular + Node.js/NestJS). The quickest way to reach me is email.
     </p>
-    <a class="email" [href]="'mailto:' + profile.email">
-      <app-icon name="mail" /><span>{{ profile.email }}</span>
-    </a>
+    <div class="actions">
+      <a class="button primary email" [href]="'mailto:' + profile.email">
+        <app-icon name="mail" /><span>{{ profile.email }}</span>
+      </a>
+      <button type="button" class="button copy" (click)="copyEmail()">
+        <app-icon [name]="copyState() === 'copied' ? 'check' : 'copy'" />
+        <span aria-live="polite">
+          @switch (copyState()) {
+            @case ('copied') {
+              Copied
+            }
+            @case ('failed') {
+              Couldn’t copy
+            }
+            @default {
+              Copy email
+            }
+          }
+        </span>
+      </button>
+    </div>
     <ul>
       <li>
         <a [href]="profile.linkedin" target="_blank" rel="noopener">

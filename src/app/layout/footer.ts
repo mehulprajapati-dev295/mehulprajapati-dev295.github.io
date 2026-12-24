@@ -7,9 +7,8 @@ import { PROFILE } from '../data/portfolio';
   templateUrl: './footer.html',
   styles: `
     footer {
+      border-top: 1px solid var(--line);
       padding-block: 1.75rem;
-      background: var(--band);
-      color: var(--band-muted);
       font-size: 0.9375rem;
     }
     p {

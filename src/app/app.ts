@@ -9,6 +9,7 @@ import { Footer } from './layout/footer';
 import { Header } from './layout/header';
 import { About } from './sections/about';
 import { Contact } from './sections/contact';
+import { Demo } from './sections/demo/demo';
 import { Education } from './sections/education';
 import { Experience } from './sections/experience';
 import { Hero } from './sections/hero';
@@ -17,7 +18,7 @@ import { Skills } from './sections/skills';
 
 @Component({
   selector: 'app-root',
-  imports: [About, Contact, Education, Experience, Footer, Header, Hero, Projects, Skills],
+  imports: [About, Contact, Demo, Education, Experience, Footer, Header, Hero, Projects, Skills],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })

@@ -1,3 +1,38 @@
+@mixin dark-tokens {
+  --bg: #121b27;
+  --surface: #1a2635;
+  --sunken: #0e1620;
+  --ink: #f0f4f7;
+  --text: #c9d3dd;
+  --muted: #98a7b7;
+  --accent: #5fbccd;
+  --accent-hover: #83cedb;
+  --on-accent: #0e1620;
+  --line: #2a394b;
+  --line-strong: #41546a;
+  --tint: #203041;
+  --tint-strong: #2d4054;
+  --focus: #5fbccd;
+
+  --block-top: #8ea2b6;
+  --block-left: #687d93;
+  --block-right: #4c6076;
+  --block-accent-top: #7fd0de;
+  --block-accent-left: #45a5b7;
+  --block-accent-right: #2b8194;
+
+  --art-bg: #1e2d3e;
+  --art-soft: #2a3d51;
+  --art-mid: #4b6179;
+  --art-strong: #a9bac9;
+  --art-accent: #45a5b7;
+
+  --warm: #2a2519;
+  --warm-line: #4d4228;
+
+  color-scheme: dark;
+}
+
 :root {
   --header-height: 4rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -18,8 +53,9 @@
   --tint: #eaf2f4;
   --tint-strong: #d5e3e8;
   --focus: #1f7a8c;
-  --band: #1e2b3c;
-  --band-muted: #b8c6d3;
+  --amber: #f2a93b;
+  --amber-hover: #ffc061;
+  --on-amber: #1e2b3c;
 
   --block-top: #46586f;
   --block-left: #2f4056;
@@ -33,41 +69,27 @@
   --art-mid: #a3b8c3;
   --art-strong: #1e2b3c;
   --art-accent: #1f7a8c;
+  --warm: #fbf1de;
+  --warm-line: #e3cfa6;
 
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #121b27;
-  --surface: #1a2635;
-  --sunken: #0e1620;
-  --ink: #f0f4f7;
-  --text: #c9d3dd;
-  --muted: #98a7b7;
-  --accent: #5fbccd;
-  --accent-hover: #83cedb;
-  --on-accent: #0e1620;
-  --line: #2a394b;
-  --line-strong: #41546a;
-  --tint: #203041;
-  --tint-strong: #2d4054;
-  --focus: #5fbccd;
-  --band: #1e2b3c;
+  @include dark-tokens;
+}
 
-  --block-top: #8ea2b6;
-  --block-left: #687d93;
-  --block-right: #4c6076;
-  --block-accent-top: #7fd0de;
-  --block-accent-left: #45a5b7;
-  --block-accent-right: #2b8194;
+/* Navy areas (header, hero, contact) use the dark palette in both themes. */
+.band {
+  @include dark-tokens;
 
-  --art-bg: #1e2d3e;
-  --art-soft: #2a3d51;
-  --art-mid: #4b6179;
-  --art-strong: #a9bac9;
-  --art-accent: #45a5b7;
+  --bg: #1e2b3c;
+  --surface: #26364a;
+  --tint: #2b3d52;
+  --line: #35485e;
 
-  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
 }
 
 *,
@@ -100,8 +122,9 @@ h3 {
 
 h2 {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 h3 {
@@ -140,14 +163,13 @@ main:focus {
 /* Heading in a side column that stays put while its section scrolls. */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
   gap: 2rem;
 
   > h2 {
     position: sticky;
     top: calc(var(--header-height) + 2rem);
     align-self: start;
-    line-height: 1;
   }
 }
 
@@ -185,6 +207,11 @@ main:focus {
   color: var(--ink);
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 
   &:hover {
     border-color: var(--accent);
@@ -192,13 +219,13 @@ main:focus {
   }
 
   &.primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border-color: var(--amber);
+    background: var(--amber);
+    color: var(--on-amber);
 
     &:hover {
-      border-color: var(--accent-hover);
-      background: var(--accent-hover);
+      border-color: var(--amber-hover);
+      background: var(--amber-hover);
     }
   }
 }

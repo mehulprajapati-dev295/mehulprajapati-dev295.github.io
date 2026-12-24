@@ -19,11 +19,6 @@ svg {
   fill: var(--art-soft);
 }
 
-.soft-box {
-  fill: var(--art-soft);
-  stroke: var(--art-mid);
-}
-
 .mid {
   fill: var(--art-mid);
 }
@@ -40,17 +35,6 @@ svg {
   fill: none;
   stroke: var(--art-mid);
   stroke-width: 1.5;
-}
-
-.tape {
-  fill: var(--art-bg);
-  opacity: 0.6;
-}
-
-.logo {
-  fill: none;
-  stroke: var(--surface);
-  stroke-width: 4;
 }
 
 .wire {

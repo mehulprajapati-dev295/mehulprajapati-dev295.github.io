@@ -25,13 +25,31 @@ describe('App', () => {
     }
   });
 
+  it('lists the projects behind each hero layer', async () => {
+    const layer = [...page.querySelectorAll<HTMLButtonElement>('app-hero-visual button')].find(
+      (button) => button.textContent?.includes('NestJS'),
+    )!;
+    layer.click();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(layer.getAttribute('aria-pressed')).toBe('true');
+    const links = [...page.querySelectorAll('app-hero-visual .detail a')];
+    expect(links.map((link) => link.textContent)).toEqual(['Smart-Stock', 'Sync-Forge']);
+    for (const link of links) {
+      expect(page.querySelector(link.getAttribute('href')!)).toBeTruthy();
+    }
+  });
+
   it('renders every project', () => {
     expect(page.querySelectorAll('#projects article').length).toBe(PROJECTS.length);
   });
 
   it('never shows a phone number', () => {
     expect(page.querySelector('a[href^="tel:"]')).toBeNull();
-    expect(page.textContent).not.toMatch(/(\d[\s-]?){10}/);
+    // Check each piece of text by itself, so neighbouring years don't read as one long number.
+    const texts = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      expect(texts.currentNode.textContent).not.toMatch(/(\d[\s-]?){10}/);
+    }
   });
 
   it('toggles the theme and remembers the choice', async () => {

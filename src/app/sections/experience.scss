@@ -1,0 +1,97 @@
+.scale {
+  position: relative;
+  margin-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.bar {
+  position: relative;
+  height: 3.5rem;
+}
+
+.span {
+  position: absolute;
+  inset-block: 0;
+  border: solid var(--bg);
+  border-width: 0 3px 0 0;
+}
+
+.tone-0 {
+  background: var(--amber);
+}
+
+.tone-1 {
+  background: var(--art-mid);
+}
+
+.tone-2 {
+  background: var(--art-accent);
+}
+
+.year {
+  position: absolute;
+  bottom: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+ol {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol > li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 0.75rem 2.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+p {
+  margin: 0;
+}
+
+.duration {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.key {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.period,
+.note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+@media (max-width: 52rem) {
+  ol > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .span {
+    transform-origin: left;
+    transition: transform 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .reveal:not(.is-visible) .span {
+    transform: scaleX(0);
+  }
+}

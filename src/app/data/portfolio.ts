@@ -15,6 +15,7 @@ export const NAV_SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'demo', label: 'Demo' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -37,6 +38,9 @@ export interface Job {
   company: string;
   place: string;
   period: string;
+  /** First and last month as YYYY-MM; no end means the job is current. */
+  start: string;
+  end?: string;
   note?: string;
   points: string[];
 }
@@ -47,6 +51,7 @@ export const JOBS: Job[] = [
     company: 'Samcom Technobrains Pvt. Ltd.',
     place: 'Ahmedabad',
     period: '03/2026 – Present',
+    start: '2026-03',
     points: [
       'Developing XEMI’s Customs Clearance Module, covering shipments, clearance jobs, licences, notifications and multi-currency duty calculation.',
       'Built AI-driven document workflows (classification, extraction, splitting) and the General Jobs module.',
@@ -58,6 +63,8 @@ export const JOBS: Job[] = [
     company: 'Growexx',
     place: 'Ahmedabad',
     period: '12/2025 – 02/2026',
+    start: '2025-12',
+    end: '2026-02',
     points: [
       'Resolved HRMS defects (React, Node.js, MongoDB) in time tracking, Jira/GitLab integrations and quarterly performance ratings.',
     ],
@@ -67,6 +74,8 @@ export const JOBS: Job[] = [
     company: 'iQud Tek LLP',
     place: 'Gandhinagar',
     period: '01/2022 – 11/2025',
+    start: '2022-01',
+    end: '2025-11',
     note: 'Joined as intern, full-time from 07/2022',
     points: [
       'Delivered four client projects across warehouse management, B2B bidding, business collaboration and data automation (see Projects).',
@@ -77,7 +86,10 @@ export const JOBS: Job[] = [
 export type VisualKind = 'documents' | 'warehouse' | 'pipeline' | 'workspace' | 'bids';
 
 export interface Project {
+  id: string;
   name: string;
+  /** Used where the full name is too long. */
+  shortName?: string;
   context?: string;
   role: string;
   summary: string;
@@ -88,7 +100,9 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'xemi',
     name: 'XEMI, Customs Clearance Module',
+    shortName: 'XEMI',
     context: 'Samcom Technobrains',
     role: 'Angular Developer',
     summary: 'AI-driven trade management platform for importers, exporters and customs brokers.',
@@ -101,7 +115,9 @@ export const PROJECTS: Project[] = [
     visual: 'documents',
   },
   {
+    id: 'smart-stock',
     name: 'Smart-Stock Marketplace',
+    shortName: 'Smart-Stock',
     role: 'Team Lead, Full Stack',
     summary:
       'Warehouse management platform and B2B marketplace with product pricing and logo printing. Won through client interviews and built from scratch.',
@@ -114,6 +130,7 @@ export const PROJECTS: Project[] = [
     visual: 'warehouse',
   },
   {
+    id: 'sync-forge',
     name: 'Sync-Forge',
     role: 'Back-end Developer',
     summary:
@@ -126,6 +143,7 @@ export const PROJECTS: Project[] = [
     visual: 'pipeline',
   },
   {
+    id: 'connect-sphere',
     name: 'Connect-Sphere',
     role: 'Front-end Lead',
     summary:
@@ -139,6 +157,7 @@ export const PROJECTS: Project[] = [
     visual: 'workspace',
   },
   {
+    id: 'tender-quota',
     name: 'Tender-Quota',
     role: 'Angular Developer',
     summary: 'B2B tender bidding platform connecting buyers and suppliers.',
@@ -147,6 +166,8 @@ export const PROJECTS: Project[] = [
     visual: 'bids',
   },
 ];
+
+export const CORE_SKILLS = ['Angular', 'TypeScript', 'Node.js', 'NestJS'];
 
 export const SKILLS: { group: string; items: string[] }[] = [
   {

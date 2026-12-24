@@ -1,8 +1,11 @@
-import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } from '@angular/core';
 
 /** Fades an element in the first time it scrolls into view. Does nothing under reduced motion. */
 @Directive({ selector: '[appReveal]' })
 export class Reveal {
+  /** How much of the element (0–1) must be on screen before it is revealed. */
+  readonly revealAt = input(0);
+
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     let observer: IntersectionObserver | undefined;
@@ -24,7 +27,7 @@ export class Reveal {
             observer?.disconnect();
           }
         },
-        { rootMargin: '0px 0px -8% 0px' },
+        { rootMargin: '0px 0px -8% 0px', threshold: this.revealAt() },
       );
       observer.observe(element);
     });

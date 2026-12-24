@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
-  'mail' | 'download' | 'linkedin' | 'github' | 'pin' | 'sun' | 'moon' | 'menu' | 'close';
+  | 'mail'
+  | 'download'
+  | 'linkedin'
+  | 'github'
+  | 'pin'
+  | 'sun'
+  | 'moon'
+  | 'menu'
+  | 'close'
+  | 'copy'
+  | 'check';
 
 /** Decorative inline icon. The surrounding link or button supplies the accessible name. */
 @Component({

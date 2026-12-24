@@ -1,0 +1,176 @@
+<section id="demo" class="section container" aria-labelledby="demo-title">
+  <h2 id="demo-title">Try a pricing calculator</h2>
+  <p class="intro">
+    Pricing and logo previews were part of my work on Smart-Stock. This is a small separate demo in
+    Angular, with made-up products and prices.
+  </p>
+
+  <div class="panel">
+    <div class="preview">
+      <svg
+        viewBox="40 24 280 280"
+        role="img"
+        [attr.aria-label]="
+          colour().name +
+          ' ' +
+          product().name +
+          (logo() ? ' with a ' + size().name.toLowerCase() + ' ' + logo()!.name + ' logo' : '')
+        "
+      >
+        <g class="product" [style.fill]="colour().fill">
+          @switch (product().id) {
+            @case ('tee') {
+              <path
+                d="M120 48L152 38Q180 62 208 38L240 48L302 98L270 140L244 122V284H116V122L90 140L58 98z"
+              />
+              <path class="seam" d="M116 122V96M244 122V96" />
+            }
+            @case ('mug') {
+              <path
+                class="handle"
+                [style.stroke]="colour().fill"
+                d="M248 118h14a42 42 0 0 1 0 84h-14"
+              />
+              <path d="M84 76H248V238a18 18 0 0 1-18 18H102a18 18 0 0 1-18-18z" />
+              <path class="seam" d="M84 92H248" />
+            }
+            @case ('tote') {
+              <path class="strap" d="M136 124V92a44 44 0 0 1 88 0v32" />
+              <path d="M94 122H266L280 290H80z" />
+              <path class="seam" d="M93 138H267" />
+            }
+          }
+        </g>
+        @if (logo(); as mark) {
+          <path
+            class="logo"
+            fill-rule="evenodd"
+            [attr.d]="mark.path"
+            [attr.transform]="logoTransform()"
+            [style.fill]="colour().print"
+          />
+        }
+      </svg>
+    </div>
+
+    <form (submit)="$event.preventDefault()">
+      <fieldset>
+        <legend>Product</legend>
+        @for (item of products; track item.id) {
+          <label class="choice">
+            <input
+              type="radio"
+              name="product"
+              [checked]="product() === item"
+              (change)="product.set(item)"
+            />
+            {{ item.name }}
+          </label>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Colour</legend>
+        @for (item of colours; track item.name) {
+          <label class="choice swatch">
+            <input
+              type="radio"
+              name="colour"
+              [attr.aria-label]="item.name"
+              [checked]="colour() === item"
+              (change)="colour.set(item)"
+            />
+            <span [style.background]="item.fill"></span>
+          </label>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Logo</legend>
+        @for (item of logos; track item.name) {
+          <label class="choice swatch">
+            <input
+              type="radio"
+              name="logo"
+              [attr.aria-label]="item.name"
+              [checked]="logo() === item"
+              (change)="logo.set(item)"
+            />
+            <svg viewBox="-34 -34 68 68" aria-hidden="true">
+              <path fill-rule="evenodd" [attr.d]="item.path" />
+            </svg>
+          </label>
+        }
+        <label class="choice">
+          <input type="radio" name="logo" [checked]="logo() === null" (change)="logo.set(null)" />
+          None
+        </label>
+      </fieldset>
+
+      <fieldset [disabled]="logo() === null">
+        <legend>Print size</legend>
+        @for (item of sizes; track item.id) {
+          <label class="choice">
+            <input type="radio" name="size" [checked]="size() === item" (change)="size.set(item)" />
+            {{ item.name }}
+          </label>
+        }
+      </fieldset>
+
+      <div class="quantity">
+        <label for="quantity">Quantity</label>
+        <input
+          #range
+          type="range"
+          aria-label="Quantity slider"
+          min="1"
+          [max]="maxQuantity"
+          [value]="quantity()"
+          (input)="quantity.set(range.valueAsNumber)"
+        />
+        <input
+          #amount
+          id="quantity"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          [max]="maxQuantity"
+          [value]="quantity()"
+          (change)="setQuantity(amount)"
+        />
+      </div>
+    </form>
+
+    <div class="quote">
+      <dl>
+        <div>
+          <dt>{{ quantity() }} × {{ product().name }}</dt>
+          <dd>{{ format(quote().products) }}</dd>
+        </div>
+        <div>
+          <dt>Printing</dt>
+          <dd>{{ format(quote().printing) }}</dd>
+        </div>
+        <div>
+          <dt>Print set-up, once</dt>
+          <dd>{{ format(quote().setup) }}</dd>
+        </div>
+        <div>
+          <dt>Volume discount, {{ quote().percentOff }}%</dt>
+          <dd>{{ quote().discount ? format(-quote().discount) : format(0) }}</dd>
+        </div>
+      </dl>
+      <p class="total" aria-live="polite">
+        <span>Total</span> <strong>{{ format(quote().total) }}</strong>
+      </p>
+      <p class="hint">
+        {{ format(quote().perItem) }} per item.
+        @if (quote().nextTier; as next) {
+          Add {{ next.add }} more to get {{ next.percentOff }}% off.
+        } @else {
+          That’s the best discount.
+        }
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 564 390" aria-hidden="true" focusable="false">
+  @for (box of boxes; track $index) {
+    <g [attr.class]="'box ' + box.tone" [style.--order]="box.order">
+      <rect
+        class="face"
+        [attr.x]="box.x"
+        [attr.y]="box.y"
+        [attr.width]="box.width"
+        [attr.height]="box.height"
+      />
+      <rect
+        class="tape"
+        [attr.x]="box.x + box.width / 2 - 5"
+        [attr.y]="box.y"
+        width="10"
+        height="14"
+      />
+      @if (box.tone === 'printed') {
+        <path class="logo" d="M284 180q4 22 26 26q-22 4-26 26q-4-22-26-26q22-4 26-26z" />
+      }
+    </g>
+  }
+  @for (y of shelves; track y) {
+    <rect class="frame" x="28" [attr.y]="y" width="508" height="7" />
+  }
+  @for (x of uprights; track x) {
+    <rect class="frame" [attr.x]="x" y="16" width="8" height="370" />
+  }
+</svg>

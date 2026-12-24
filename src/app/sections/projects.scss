@@ -1,40 +1,19 @@
-section {
-  background: var(--sunken);
-}
-
 h2 {
-  margin-bottom: 2.5rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-article {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--surface);
-}
-
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.5rem;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
 }
 
 h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 p {
   margin: 0.875rem 0 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
 }
 
 .role {
@@ -68,10 +47,87 @@ p {
   }
 }
 
-/* The two largest projects run full width, with the artwork on alternating sides.
-   The smallest closes the section as a slim row. */
+.feature {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+
+  h3 {
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .role {
+    margin-top: 0.75rem;
+  }
+
+  p:not(.role) {
+    font-size: 1.125rem;
+  }
+}
+
+.deep {
+  --bg: #12434f;
+  --tint: #1d5462;
+  --muted: #a9c6cd;
+  --accent: #8fdbe8;
+}
+
+.warm {
+  --accent: var(--accent-hover);
+  --tint: var(--warm-line);
+  --box-mid: #c9a468;
+  --box-light: #e4cb9c;
+
+  background: var(--warm);
+
+  app-scene-warehouse {
+    order: -1;
+  }
+}
+
+:host-context([data-theme='dark']) .warm {
+  --box-mid: #8a6e40;
+  --box-light: #b39561;
+}
+
+.others {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: var(--sunken);
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+
+  .body {
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  &:target {
+    border-color: var(--amber);
+  }
+}
+
 @media (min-width: 62rem) {
-  article:last-child {
+  .card:last-child {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -80,30 +136,15 @@ p {
       padding: 1.5rem 2.5rem;
     }
   }
-
-  article:nth-child(-n + 2) {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    .body {
-      padding: 2.5rem;
-    }
-
-    h3 {
-      font-size: 1.625rem;
-      letter-spacing: -0.02em;
-    }
-  }
-
-  article:nth-child(2) app-project-visual {
-    order: 1;
-  }
 }
 
 @media (max-width: 61.99rem) {
-  .grid {
+  .feature .container,
+  .others .container {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 40rem;
+  }
+
+  .warm app-scene-warehouse {
+    order: 0;
   }
 }

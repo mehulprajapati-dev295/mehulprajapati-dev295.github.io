@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frame {
+  fill: var(--ink);
+}
+
+.mid .face {
+  fill: var(--box-mid);
+}
+
+.light .face {
+  fill: var(--box-light);
+}
+
+.printed .face {
+  fill: #1f7a8c;
+}
+
+.tape {
+  fill: var(--warm);
+  opacity: 0.55;
+}
+
+.logo {
+  fill: #fff;
+}
+
+:host(.reveal) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .box {
+    transition:
+      transform 0.45s calc(0.2s + var(--order) * 65ms) cubic-bezier(0.3, 0.9, 0.3, 1),
+      opacity 0.25s calc(0.2s + var(--order) * 65ms);
+  }
+
+  :host(.reveal:not(.is-visible)) .box {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}

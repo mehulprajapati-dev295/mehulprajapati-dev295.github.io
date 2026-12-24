@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { PROJECTS } from '../data/portfolio';
 
 type Point = [x: number, y: number];
 
@@ -53,7 +54,19 @@ const services: Point[] = [
 ];
 const route = (...points: Point[]) => join(...points.map(([x, y]) => iso(x, y, Z.api + PLATE)));
 
-/** Three stacked layers (interface, services, data) standing in for full stack work. */
+/** Top and height of the SVG viewBox, used to line the HTML labels up with the plates. */
+const VIEW_TOP = -284;
+const VIEW_HEIGHT = 476;
+
+const usedIn = (...tech: string[]) =>
+  PROJECTS.filter((project) => project.stack.some((item) => tech.includes(item))).map(
+    ({ id, name, shortName }) => ({ id, name: shortName ?? name }),
+  );
+
+/**
+ * Three stacked layers (interface, services, data) standing in for full stack work.
+ * Picking a layer lifts it and lists the projects that used it.
+ */
 @Component({
   selector: 'app-hero-visual',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,16 +74,28 @@ const route = (...points: Point[]) => join(...points.map(([x, y]) => iso(x, y, Z
   styleUrl: './hero-visual.scss',
 })
 export class HeroVisual {
+  protected readonly viewBox = `-160 ${VIEW_TOP} 320 ${VIEW_HEIGHT}`;
+  protected readonly selected = signal<string | null>(null);
+  protected readonly selectedLayer = computed(() =>
+    this.layers.find((layer) => layer.label === this.selected()),
+  );
+
+  protected hover(event: PointerEvent, label: string): void {
+    if (event.pointerType === 'mouse') this.selected.set(label);
+  }
+
   protected readonly layers = [
     {
-      label: 'PostgreSQL',
+      label: 'PostgreSQL, MongoDB',
+      projects: usedIn('PostgreSQL', 'MongoDB'),
       z: Z.data,
       routes: [] as string[],
       tiles: [] as { kind: string; points: string }[],
       boxes: stores,
     },
     {
-      label: 'NestJS',
+      label: 'Node.js, NestJS',
+      projects: usedIn('Node.js', 'NestJS'),
       z: Z.api,
       routes: [
         route([1.8, 5], [8.2, 5]),
@@ -87,6 +112,7 @@ export class HeroVisual {
     },
     {
       label: 'Angular',
+      projects: usedIn('Angular'),
       z: Z.ui,
       routes: [],
       tiles: [
@@ -104,7 +130,9 @@ export class HeroVisual {
   ].map((layer) => ({
     ...layer,
     plate: box(0, 0, 10, 10, PLATE, layer.z),
-    labelY: 90 - layer.z - PLATE / 2,
+    labelTop: ((90 - layer.z - PLATE / 2 - VIEW_TOP) / VIEW_HEIGHT) * 100,
+    // How far the plate drops when the stack is closed, before the opening animation.
+    drop: layer.z * 0.75,
     // Dashed uprights joining this plate to the one below it.
     risers:
       layer.z === 0
@@ -115,4 +143,7 @@ export class HeroVisual {
             y2: y + 128 - PLATE,
           })),
   }));
+
+  /** Top layer first, so keyboard order matches what is on screen. */
+  protected readonly labels = [...this.layers].reverse();
 }
